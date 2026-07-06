@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>    
+    <div id="list">
+    </div>
+    <script>
+        let cart=[{product:"Mobile",price:20000},{product:"Lap",price:40000},{product:"Mouse",price:2000}];
+        let items=cart.map(c=>c);
+        let dhead=document.createElement("h1");
+    dhead.textContent="Display"
+    document.getElementById("list").appendChild(dhead);
+        for(let item of items)
+    {
+        let p1=document.createElement("p");
+        let p2=document.createElement("p");
+        let d=document.createElement("div");
+        p1.textContent=`Product: ${item.product}`;
+        p2.textContent=`Price: ${item.price}`;
+        d.appendChild(p1);
+        d.appendChild(p2);
+        document.getElementById("list").appendChild(d);
+    }
+    let thead=document.createElement("h1");
+    thead.textContent="Total"
+    document.getElementById("list").appendChild(thead);
+    let total=cart.reduce((t,i)=>t+i.price,0);
+    let p3=document.createElement("p");
+    p3.textContent=`Total: ${total}`
+    document.getElementById("list").appendChild(p3);
+    let above5th=cart.filter(i=>i.price>5000);
+    let fhead=document.createElement("h1");
+    fhead.textContent="Filter"
+    document.getElementById("list").appendChild(fhead);
+    for(let item of above5th){
+        let p4=document.createElement("p");
+        let p5=document.createElement("p");
+        let d2=document.createElement("div");
+        p4.textContent=`Product: ${item.product}`;
+        p5.textContent=`Price: ${item.price}`;
+        d2.appendChild(p4);
+        d2.appendChild(p5);
+        document.getElementById("list").appendChild(d2);
+    }
+    let dname=document.createElement("h1");
+    dname.textContent="Display Name"
+    document.getElementById("list").appendChild(dname);
+    let names=cart.map(i=>i.product);
+    let diname=document.createElement("div");
+    for(let name of names){
+        let p5=document.createElement("p");
+        p5.textContent=name;
+        diname.appendChild(p5);
+    }
+    document.getElementById("list").appendChild(diname);
+    
+
+    </script>
+</body>
+</html>

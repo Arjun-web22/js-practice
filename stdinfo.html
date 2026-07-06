@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="para1"></p>
+    <p id="para2"></p>
+    <p id="para3"></p>
+    <p id="para4"></p>
+
+    <script>
+        
+        let arr=[{id:1,name:"arjun",mark:100},{id:2,name:"ganesh",mark:80},{id:3,name:"bala",mark:60}];
+        // document.getElementById("para").textContent =JSON.stringify(arr);
+        for(let data of arr)
+    {
+       console.log(data);
+    }
+    let user=arr.find(u=>u.id===1);
+    console.log(user);
+    document.getElementById("para1").textContent=JSON.stringify(user);
+
+    let topper=arr.filter(n=>n.mark>70);
+    console.log(topper);
+    document.getElementById("para2").textContent=JSON.stringify(topper);
+
+    let name=arr.map(n=>n.name);
+    console.log(name);
+    document.getElementById("para3").textContent=JSON.stringify(name);
+
+    let total=arr.reduce((t,i)=>t+i.mark,0);
+    console.log(total);
+    document.getElementById("para4").textContent=JSON.stringify(total);
+        
+    </script>
+</body>
+</html>
